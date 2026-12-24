@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Stampede GP · Game Guts, Volume Stampede GP</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="withside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol on" href="sgp-index.html">Volume Stampede GP</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><aside class="side"><div class="sidehead">Game Guts, Volume Stampede GP</div><ul class="nav"><li><a href="sgp-front.html">How to read this book</a></li><li><a href="sgp-basics.html"><span class="n">0</span>How a game works, in one sitting</a></li><li class="on"><a href="sgp-meet.html"><span class="n">1</span>Meet Stampede GP</a></li><li class="part">Stampede GP</li><li><a href="sgp-sgp_race.html"><span class="n">2</span>A race in four states</a></li><li><a href="sgp-sgp_tracks.html"><span class="n">3</span>Tracks from a recipe</a></li><li><a href="sgp-sgp_beasts.html"><span class="n">4</span>Beasts that run, riders that hold on</a></li><li><a href="sgp-sgp_rivals.html"><span class="n">5</span>Rivals, rescues and a camera with a spine</a></li><li><a href="sgp-sgp_run.html"><span class="n">6</span>The Gauntlet: a roguelike made of races</a></li><li><a href="sgp-sgp_web.html"><span class="n">7</span>Shipping a monster racer to a browser</a></li><li class="part">Making it</li><li><a href="sgp-ai.html"><span class="n">8</span>When the AI writes the code, you still have to know</a></li><li><a href="sgp-method.html"><span class="n">9</span>How Gunroar shaped Stampede GP</a></li><li class="part">The fun pages</li><li><a href="sgp-fun.html"><span class="n">★</span>Tier lists, by the numbers</a></li><li><a href="sgp-back.html"><span class="n">★</span>The worth-it map</a></li></ul><div class="tools"><a href="sgp-lessons.html">Lesson finder</a><a href="playground.html">Playground</a></div></aside><main class="main"><section class="chapter">
+<div class="chap-head top" id="ch-meet"><span class="num">1</span><h1>Meet Stampede GP</h1>
+<div class="quip">This chapter introduces Stampede GP and the two genres it belongs to.</div>
+<img class="doodle" src="img/d/doodles__monster_horde1__ink.png"></div>
+
+<p>Every lesson in this book points back at Stampede GP. Here it is once, properly, so the rest of the book can say "the Gauntlet" or "a TERA race" without stopping to explain.</p>
+
+<div class="gamecard">
+<h3>Stampede GP</h3>
+<div class="stack">Godot 4.7 · GDScript · GL Compatibility · Jolt physics · Terrain3D · WebRTC · web and Android</div>
+<img class="hero" src="img/shots/sgp_menu_reveal.jpg">
+<p>Monster racing: you ride feral beasts across wild, generated terrain. Six riders race on frillbacks, triceratops and stranger things, in four weight classes from KILO to TERA (where the beasts are the size of hills and trample the trees). The main mode, the Gauntlet, is a roguelike: five elimination rounds with a perk pick after each, then a duel with a Kirin. Nothing has a respawn button: if you fall off the course, a turkey drake or a 73-metre mantis carries you back.</p>
+<p>What to steal from it: <b>tracks from a recipe</b>, generated, checked and carved into Terrain3D; beasts brought to life by <b>skeleton modifiers on top of clips</b>; racing AI on one spline; passive perks with hidden synergies; and a browser build that bakes, batches and resizes itself to stay smooth.</p>
+</div>
+
+<div class="genre racing"><div class="gh"><small>Genre 101</small>Arcade racing (and kart racing)</div>
+<div class="gd"><p>A race is a loop of track, a few rivals and a clock. <i>Sim</i> racers copy real cars; <i>arcade</i> racers bend physics so that drifting, boosting and jumping feel great; <i>kart</i> racers add items and rough play so a race is never decided until the line. Stampede GP is an arcade racer with kart-racer manners, ridden on animals instead of cars.</p></div>
+<div class="gf"><div><b>The loop</b>Start, hold a good line, take risks for speed (boosts, shortcuts, slipstream), recover from mistakes, finish. Then pick the next track.</div><div><b>What players expect</b>Controls that answer at once, a strong sense of speed, rivals who feel like people, and a race that stays close. Falling behind must never feel hopeless.</div><div><b>What's hard to build</b>The racing line, AI that follows it without looking like a train, catch-up rules that feel fair ("rubber-banding"), a camera that shows speed without making you sick, and keeping it smooth at high speed.</div><div><b>Famous ones</b>Mario Kart, Burnout, Crash Team Racing, Diddy Kong Racing, Trackmania.</div></div>
+<div class="gin"><b>In this book:</b> <a href="sgp-sgp_race.html#ch-sgp-race">chapter 2</a> (race states and catch-up), <a href="sgp-sgp_tracks.html#ch-sgp-tracks">3</a> (tracks), <a href="sgp-sgp_rivals.html#ch-sgp-rivals">5</a> (AI, rescues, camera).</div></div>
+<div class="genre rogue"><div class="gh"><small>Genre 101</small>Roguelikes and roguelites</div>
+<div class="gd"><p>Named after <i>Rogue</i> (1980): every run is new, death is permanent, and you start again. A strict <i>roguelike</i> keeps nothing between runs. A <i>roguelite</i> lets you keep a little (unlocks, a stronger start). The fun comes from making the best of whatever the dice give you.</p></div>
+<div class="gf"><div><b>The loop</b>Start weak, take a run of challenges, pick one upgrade from a few after each, combine upgrades into a build, die or win, start again a little wiser.</div><div><b>What players expect</b>Runs that feel different, upgrades that combine in surprising ways ("synergies"), choices that matter, and a death that feels like their own fault.</div><div><b>What's hard to build</b>Generating content that is always fair and finishable, balancing dozens of upgrades against each other, and offering choices that are interesting instead of obvious.</div><div><b>Famous ones</b>Rogue, Spelunky, The Binding of Isaac, Hades, Slay the Spire, Brogue.</div></div>
+<div class="gin"><b>In this book:</b> <a href="sgp-sgp_run.html#ch-sgp-run">chapter 6</a> (the Gauntlet and perks).</div></div>
+</section>
+<nav class="prevnext"><a class="prev" href="sgp-basics.html">← How a game works, in one sitting</a><a class="next" href="sgp-sgp_race.html">A race in four states →</a></nav></main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>

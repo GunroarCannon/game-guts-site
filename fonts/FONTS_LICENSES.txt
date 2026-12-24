@@ -1,0 +1,8 @@
+Fonts used in crackd
+- Cinzel Decorative (Natanael Gama) - SIL Open Font License 1.1 - Google Fonts (logo, display titles; borrowed from game-of-chogs)
+- Fredoka (The Fredoka Project Authors) - SIL Open Font License 1.1 - Google Fonts (titles, numbers)
+- Nunito (The Nunito Project Authors) - SIL Open Font License 1.1 - Google Fonts (body)
+- Patrick Hand (Patrick Wagesreiter) - SIL Open Font License 1.1 - Google Fonts (handwritten notes)
+- JetBrains Mono (JetBrains) - SIL Open Font License 1.1 - Google Fonts (code)
+Google fonts were subset to Latin + a few symbols to save space (allowed by OFL).
+Extra fonts for the Font Lab (all SIL OFL 1.1, Google Fonts): Space Mono, Bebas Neue, Lilita One, Rubik, Space Grotesk, Caveat, Silkscreen, Righteous.

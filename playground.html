@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · Game Guts</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="noside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol" href="sgp-index.html">Volume Stampede GP</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><main class="main"><section class="chapter"><div class="chap-head"><h1>Playground</h1><div class="quip">Small toys built from the book's lessons, to poke at in the browser.</div></div>
+<h2>A dungeon floor from a recipe</h2>
+<p>This is the recipe from the generated-levels lesson in Volume One: scatter rooms, join them with a minimum spanning tree so every room is reachable, add a few short extra corridors so the floor has loops, then find the critical path from the start to the exit with a breadth-first search. Change the numbers and watch the floor change. The same seed always gives the same floor.</p>
+<div class="dungeon-widget"></div>
+<h2>Fixed ticks, uneven frames</h2>
+<p>Frames arrive at uneven times, but the simulation steps at a fixed rate. Each frame runs as many fixed ticks as the time it owes, up to a cap, and carries the rest over. Set a tick rate and watch how many ticks each frame runs.</p>
+<div class="tick-widget"></div>
+</section>
+</main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>

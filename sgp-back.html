@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The worth-it map · Game Guts, Volume Stampede GP</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="withside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol on" href="sgp-index.html">Volume Stampede GP</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><aside class="side"><div class="sidehead">Game Guts, Volume Stampede GP</div><ul class="nav"><li><a href="sgp-front.html">How to read this book</a></li><li><a href="sgp-basics.html"><span class="n">0</span>How a game works, in one sitting</a></li><li><a href="sgp-meet.html"><span class="n">1</span>Meet Stampede GP</a></li><li class="part">Stampede GP</li><li><a href="sgp-sgp_race.html"><span class="n">2</span>A race in four states</a></li><li><a href="sgp-sgp_tracks.html"><span class="n">3</span>Tracks from a recipe</a></li><li><a href="sgp-sgp_beasts.html"><span class="n">4</span>Beasts that run, riders that hold on</a></li><li><a href="sgp-sgp_rivals.html"><span class="n">5</span>Rivals, rescues and a camera with a spine</a></li><li><a href="sgp-sgp_run.html"><span class="n">6</span>The Gauntlet: a roguelike made of races</a></li><li><a href="sgp-sgp_web.html"><span class="n">7</span>Shipping a monster racer to a browser</a></li><li class="part">Making it</li><li><a href="sgp-ai.html"><span class="n">8</span>When the AI writes the code, you still have to know</a></li><li><a href="sgp-method.html"><span class="n">9</span>How Gunroar shaped Stampede GP</a></li><li class="part">The fun pages</li><li><a href="sgp-fun.html"><span class="n">★</span>Tier lists, by the numbers</a></li><li class="on"><a href="sgp-back.html"><span class="n">★</span>The worth-it map</a></li></ul><div class="tools"><a href="sgp-lessons.html">Lesson finder</a><a href="playground.html">Playground</a></div></aside><main class="main"><section class="chapter">
+<div class="chap-head top" id="ch-map"><span class="num">★</span><h1>The worth-it map</h1>
+<div class="quip">This page sorts every lesson by how hard it is and how much it pays off. The easiest wins are top left.</div>
+<img class="doodle" src="img/d/icons__map__ink.png"></div>
+<p>Columns are difficulty (one skull is an afternoon, five is a month). Rows are payoff. Green cells are bargains, yellow cells are worth planning for, red cells are for when the game is already good. Every entry is a link to its lesson.</p>
+<p><a class="bigbtn" href="sgp-lessons.html">Open the lesson finder</a> to sort and filter every lesson by how hard it is, how much it pays and where it applies.</p>
+<h2 style="margin-top:6mm">If you only steal five things</h2>
+<ol>
+<li><b>Make your generator's input a recipe you can save</b> (<a href="sgp-sgp_tracks.html#l-sgp-recipe">chapter 3</a>). Bake, play live and share with one format.</li>
+<li><b>One enum for the race's states</b> (<a href="sgp-sgp_race.html#l-sgp-states">chapter 2</a>). Nothing is ever "racing and also loading".</li>
+<li><b>Earn speed instead of pressing for it</b> (<a href="sgp-sgp_race.html#l-sgp-sprint">chapter 2</a>). A sprint you earn by running clean asks a question every corner.</li>
+<li><b>Rescue, don't respawn</b> (<a href="sgp-sgp_rivals.html#l-sgp-rescue">chapter 5</a>). Say it inside the world.</li>
+<li><b>Ask whether the CPU or the GPU is slow before you lower the resolution</b> (<a href="sgp-sgp_web.html#l-sgp-res">chapter 7</a>).</li>
+</ol>
+</section>
+
+<section class="chapter">
+<h1 class="fm" id="notebook">The designer's notebook</h1>
+<p>Every Designer's insight in the book, in order. Each one is a call Gunroar made, as it was written down in Stampede GP's notes, decision records and code comments. Read them in a row and you get something close to a design philosophy: start the player where the fun is, cut what doesn't play well, write the rule down the day you make it. <a href="sgp-method.html#ch-method">Chapter 9</a> lays out the method behind them.</p>
+<ol class="notebook"><li><a href="sgp-front.html#ins-1">What these boxes look like</a> <span class="nsrc">Where it was written down</span></li><li><a href="sgp-sgp_race.html#ins-2">Start the player at the back</a> <span class="nsrc">From the race setup notes in race.gd</span></li><li><a href="sgp-sgp_race.html#ins-3">Looks only: the series sets the handling</a> <span class="nsrc">Comment above the beast list in game.gd</span></li><li><a href="sgp-sgp_race.html#ins-4">Ask what the button should mean</a> <span class="nsrc">Stampede GP, 28 November</span></li><li><a href="sgp-sgp_race.html#ins-5">Steal the pieces, not the picture</a> <span class="nsrc">From the UI scripts' header comments</span></li><li><a href="sgp-sgp_tracks.html#ins-6">Every place needs its own gimmick, not a new colour</a> <span class="nsrc">Stampede GP feedback</span></li><li><a href="sgp-sgp_beasts.html#ins-7">Beasts that read at a glance</a> <span class="nsrc">The concept-art rules and Gunroar's reference folder</span></li><li><a href="sgp-sgp_rivals.html#ins-8">Reject the textbook answer when the problem is simpler</a> <span class="nsrc">Stampede GP decision record, Nov 28</span></li><li><a href="sgp-sgp_rivals.html#ins-9">Say it inside the world</a> <span class="nsrc">Stampede GP feedback</span></li><li><a href="sgp-sgp_run.html#ins-10">No extra buttons</a> <span class="nsrc">Stampede GP decision record, Nov 28</span></li><li><a href="sgp-sgp_run.html#ins-11">Ship it, play it, cut it</a> <span class="nsrc">Stampede GP decision record, Nov 28</span></li><li><a href="sgp-method.html#ins-12">If it takes more than two rounds, build a lab</a> <span class="nsrc">Gunroar's messages</span></li></ol>
+</section>
+
+<section class="chapter">
+<h1 class="fm" id="credits">Credits and sources</h1>
+<p><b>The game.</b> Stampede GP is Gunroar's project. Every code listing in this book is quoted from its repository as it stood on 23 December 2026, with file paths relative to the repository.</p>
+<p><b>Stampede GP pictures.</b> Menu screens were captured with the menu's own <code>--shot</code> flag, race screens with the race scene's <code>--autoplay --shots</code> flags, and the top-down track maps with <code>tools/probe_layout.gd</code>, all in Godot 4.7.1 with a software OpenGL driver, so lighting and detail are below what a real graphics card shows. The 3D terrain blocks, the control-point plot and the before-and-after land were drawn for this book from height grids dumped by the game's own <code>MapGen</code> functions. Stat radars, tier lists and cards use the values in <code>data/bestiary.cfg</code>, <code>scripts/race/perks.gd</code> and <code>scripts/game.gd</code>.</p>
+<p><b>Doodles and icons.</b> Hand-drawn doodles: Icon Pack by Limofeus. Icons made by Magnific (flaticon.com/authors/magnific) from www.flaticon.com.</p>
+<p><b>The speech-bubble cast.</b> The Kirin, the Beakrunner, the turkey drake, the Spiketop, the red dragon and the old rider are all from Stampede GP. The portraits are renders of the game's own models, and the rider was put together with the game's own rider builder.</p>
+<p><b>Inspiration pictures.</b> Taken for this private copy from the store pages named under each one: Steam, nintendo.com, playstation.com and Flathub. Each game belongs to the studio named with it.</p>
+<p><b>Fonts.</b> Lilita One, Fredoka, Patrick Hand, Caveat, Nunito and JetBrains Mono, all under the SIL Open Font License.</p>
+<p class="hand center" style="margin-top:12mm;font-size:16pt">Now go make something that bites back.</p>
+<p class="center"><img src="img/yolk.png" style="width:30mm"></p>
+</section>
+<nav class="prevnext"><a class="prev" href="sgp-fun.html">← Tier lists, by the numbers</a><span></span></nav></main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>

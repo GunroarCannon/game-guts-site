@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read this book · Game Guts, Volume Stampede GP</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="withside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol on" href="sgp-index.html">Volume Stampede GP</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><aside class="side"><div class="sidehead">Game Guts, Volume Stampede GP</div><ul class="nav"><li class="on"><a href="sgp-front.html">How to read this book</a></li><li><a href="sgp-basics.html"><span class="n">0</span>How a game works, in one sitting</a></li><li><a href="sgp-meet.html"><span class="n">1</span>Meet Stampede GP</a></li><li class="part">Stampede GP</li><li><a href="sgp-sgp_race.html"><span class="n">2</span>A race in four states</a></li><li><a href="sgp-sgp_tracks.html"><span class="n">3</span>Tracks from a recipe</a></li><li><a href="sgp-sgp_beasts.html"><span class="n">4</span>Beasts that run, riders that hold on</a></li><li><a href="sgp-sgp_rivals.html"><span class="n">5</span>Rivals, rescues and a camera with a spine</a></li><li><a href="sgp-sgp_run.html"><span class="n">6</span>The Gauntlet: a roguelike made of races</a></li><li><a href="sgp-sgp_web.html"><span class="n">7</span>Shipping a monster racer to a browser</a></li><li class="part">Making it</li><li><a href="sgp-ai.html"><span class="n">8</span>When the AI writes the code, you still have to know</a></li><li><a href="sgp-method.html"><span class="n">9</span>How Gunroar shaped Stampede GP</a></li><li class="part">The fun pages</li><li><a href="sgp-fun.html"><span class="n">★</span>Tier lists, by the numbers</a></li><li><a href="sgp-back.html"><span class="n">★</span>The worth-it map</a></li></ul><div class="tools"><a href="sgp-lessons.html">Lesson finder</a><a href="playground.html">Playground</a></div></aside><main class="main">
+<section class="front">
+<h1 class="fm" id="howto">How to read this book</h1>
+<p>This book takes one game apart and shows how it was built, from the code that actually ships in it. <b>Stampede GP</b> (Godot 4.7) is a monster racer with generated tracks, where you ride feral beasts and a turkey drake carries you back when you fall off.</p>
+<p>It's written for someone who can program, has met a game loop once or twice, and knows what a hitbox is. You won't find "what is a variable" here, and you won't need a maths degree either.</p>
+<p><b>New to making games?</b> Start with <a href="sgp-basics.html#ch-basics">chapter 0, How a game works</a>. It covers the loop, time, the scene tree and the design words the rest of the book uses. Each kind of game gets a short <b>Genre 101</b> box the first time it comes up, and <a href="sgp-ai.html#ch-ai">chapter 8</a> is about what you still need to understand when an AI writes code for you.</p>
+
+<h3>Whose ideas these are</h3>
+<p>Stampede GP was designed by <b>Gunroar</b>, and the speech-bubble cast below is made of characters from the game. Wherever the game's notes, decision records or code comments show a design call being made, the book says so in a <b>Designer's insight</b> box, and <a href="sgp-back.html#notebook">the designer's notebook</a> at the back collects them all. <a href="sgp-method.html#ch-method">Chapter 9</a> puts the whole method in one place: how Gunroar starts, reacts, builds labs and cuts.</p>
+<div class="insight" id="ins-1"><div class="ih"><img src="img/d/icons__lightbulb__gold.png" alt=""><span class="il">Designer's insight · Gunroar</span><span class="it">What these boxes look like</span></div><div class="ib">A decision, in the designer's words where the notes have them, and why it was made.</div><span class="isrc">Where it was written down</span></div>
+
+<h3>Every lesson has two meters</h3>
+<p><b>Hard</b> <img class="doodle-inline" src="img/d/doodles__skull1__red.png"> runs from one skull (an afternoon) to five (a month and a headache). <b>Payoff</b> <svg width="4.2mm" height="4.2mm" viewBox="0 0 24 24" style="vertical-align:-0.9mm"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg> runs from one star (nice to have) to five (players notice, or the game falls over without it). Start with the techniques that score high on payoff and low on skulls. The map on the last pages sorts all of them for you.</p>
+
+<h3>Every lesson has badges</h3>
+<p>The badges sit after the meters, written like a code comment. <span class="tag general">GENERAL</span> works in any engine. <span class="tag godot">GODOT</span> leans on something Godot gives you. <span class="tag sgp">STAMPEDE GP</span> means the code shown is from the game itself. Most lessons are general, because a good idea doesn't care which engine you use.</p>
+
+<h3>And there are boxes</h3>
+<p>A cast of six characters from Stampede GP shows up in speech bubbles, and each one always says the same kind of thing:</p>
+<div class="say key game"><div class="who"><img src="img/peeps/game/sgpc_kirin.png" alt=""><span>The Kirin</span></div><div class="bubble"><div class="bl"><span class="bk">Key point</span></div>The Kirin. I give you the one sentence to remember from a lesson.</div></div>
+<div class="say tip game"><div class="who"><img src="img/peeps/game/sgpc_beakrunner.png" alt=""><span>A Beakrunner</span></div><div class="bubble"><div class="bl"><span class="bk">Tip</span></div>A Beakrunner. I have tips, and sometimes a small exercise to try.</div></div>
+<div class="say gotcha game"><div class="who"><img src="img/peeps/game/sgpc_drake.png" alt=""><span>A turkey drake</span></div><div class="bubble"><div class="bl"><span class="bk">Gotcha!</span></div>A turkey drake. I tell you about the bugs that really happened, and what fixed them.</div></div>
+<div class="say story game"><div class="who"><img src="img/peeps/game/sgpc_rider.png" alt=""><span>An old rider</span></div><div class="bubble"><div class="bl"><span class="bk">True story</span></div>An old rider. I tell the true stories from the game's development: what was tried, what failed, and what it taught.</div></div>
+<div class="say numbers game"><div class="who"><img src="img/peeps/game/sgpc_spiketop.png" alt=""><span>A Spiketop</span></div><div class="bubble"><div class="bl"><span class="bk">Numbers to keep</span></div>A Spiketop. I keep the exact numbers, with their units.</div></div>
+<div class="say truth game"><div class="who"><img src="img/peeps/game/sgpc_red_dragon.png" alt=""><span>The red dragon</span></div><div class="bubble"><div class="bl"><span class="bk">Hard truth</span></div>The red dragon. I deliver the hard truths. Nobody is happy to see me.</div></div>
+<div class="note repo"><span class="nt">Straight from the repo</span>A comment or design note quoted as it stands in the code.</div>
+<p>Every code listing is copied from the real files. The grey line on top tells you where to find it. Paths start at the top folder of the game's project.</p>
+<p class="hand" style="color:#8a8095">Doodles: a hand-drawn doodle and icon pack. Fonts: Lilita One, Fredoka, Patrick Hand, Nunito, JetBrains Mono. Credits are at the back.</p>
+</section>
+
+
+<nav class="prevnext"><span></span><a class="next" href="sgp-basics.html">How a game works, in one sitting →</a></nav></main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>

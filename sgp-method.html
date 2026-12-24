@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Gunroar shaped Stampede GP · Game Guts, Volume Stampede GP</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="withside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol on" href="sgp-index.html">Volume Stampede GP</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><aside class="side"><div class="sidehead">Game Guts, Volume Stampede GP</div><ul class="nav"><li><a href="sgp-front.html">How to read this book</a></li><li><a href="sgp-basics.html"><span class="n">0</span>How a game works, in one sitting</a></li><li><a href="sgp-meet.html"><span class="n">1</span>Meet Stampede GP</a></li><li class="part">Stampede GP</li><li><a href="sgp-sgp_race.html"><span class="n">2</span>A race in four states</a></li><li><a href="sgp-sgp_tracks.html"><span class="n">3</span>Tracks from a recipe</a></li><li><a href="sgp-sgp_beasts.html"><span class="n">4</span>Beasts that run, riders that hold on</a></li><li><a href="sgp-sgp_rivals.html"><span class="n">5</span>Rivals, rescues and a camera with a spine</a></li><li><a href="sgp-sgp_run.html"><span class="n">6</span>The Gauntlet: a roguelike made of races</a></li><li><a href="sgp-sgp_web.html"><span class="n">7</span>Shipping a monster racer to a browser</a></li><li class="part">Making it</li><li><a href="sgp-ai.html"><span class="n">8</span>When the AI writes the code, you still have to know</a></li><li class="on"><a href="sgp-method.html"><span class="n">9</span>How Gunroar shaped Stampede GP</a></li><li class="part">The fun pages</li><li><a href="sgp-fun.html"><span class="n">★</span>Tier lists, by the numbers</a></li><li><a href="sgp-back.html"><span class="n">★</span>The worth-it map</a></li></ul><div class="tools"><a href="sgp-lessons.html">Lesson finder</a><a href="playground.html">Playground</a></div></aside><main class="main"><section class="chapter">
+<div class="chap-head" id="ch-method"><span class="num">9</span><h1>How Gunroar shaped Stampede GP</h1>
+<div class="quip">"Race monsters. Need I say more?"</div>
+<img class="doodle" src="img/d/icons__lightbulb__gold.png"></div>
+
+<p class="lead">Every chapter so far looked at what Stampede GP does. This one looks at how it got that way. It's drawn from the game's design docs, decision notes, to-do lists and git history, and from the 313 messages Gunroar typed while making it. Words in double quotes are Gunroar's own, typos included. Where a line is someone else's reading of the notes rather than Gunroar's words, it says so.</p>
+
+<div class="learn"><span class="lt">In this chapter</span><ul>
+<li>The loop behind the game, and the six habits that drive it</li>
+<li>The method step by step, from a one-line fantasy to a launch kit</li>
+<li>Design rules and taste rules, in the designer's words</li>
+<li>Two features followed from first idea to final version</li>
+<li>What cost the most time, and a playbook for the next game</li>
+</ul></div>
+
+<section class="lesson" id="l-g-loop"><div class="lh"><h2>Start from a feeling, then react</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<p>Stampede GP wasn't designed on paper first and built second. It started from a feeling and a pile of references, got something running fast, and was shaped by Gunroar looking at it and reacting.</p>
+<figure class=""><img class="main" src="img/basics/gunroar_loop_sgp.png" style="width:100%"><figcaption>The loop, from the analysis of the project's notes.</figcaption></figure>
+<p>Six habits do most of the work:</p>
+<ol>
+<li><b>One silly or strong fantasy</b> you can say in a sentence.</li>
+<li><b>References from outside the genre</b>: an anime opening, fan art of a game's menus.</li>
+<li><b>Systems that bump into each other</b>, so moments happen that nobody scripted.</li>
+<li><b>Exaggeration everywhere</b>: size, motion, camera, personality.</li>
+<li><b>A test lab</b> for anything that needs tuning by eye.</li>
+<li><b>The designer keeps the taste decisions.</b> Tools and AI make options; Gunroar accepts or rejects them.</li>
+</ol>
+<div class="cards">
+<div class="card"><div class="top" style="background:#8c6d12">STAMPEDE GP<small>25 NOV to 23 DEC</small></div><div class="body"><p class="q">Race colossal monsters. Monster racing, set-piece tracks, Gurren Lagann and Persona style menus and a roguelike Gauntlet. Made for OpenGame Game Jam #1.</p></div></div>
+</div>
+<div class="say truth game"><div class="who"><img src="img/peeps/game/sgpc_red_dragon.png" alt=""><span>The red dragon</span></div><div class="bubble"><div class="bl"><span class="bk">Hard truth</span></div>An outside reading of the notes: the strongest skill here is art and feel direction, spotting quickly that something is wrong and saying what it should feel like instead. The weak spot is timing: web loading, readability and "is it fun yet" tended to get full attention late, when changes cost more.</div></div>
+</section>
+
+<section class="lesson" id="l-g-steps"><div class="lh"><h2>The method, step by step</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<p class="lead">The same steps show up all through the project, in roughly this order.</p>
+<ol>
+<li><b>Start from a fantasy, not a mechanic.</b> The pitch is what you get to do: race monsters the size of hills. The rest follows from that: giant beasts, small riders, tracks big enough to hold them.</li>
+<li><b>Collect references, and say what to take from each.</b> The opening of Gurren Lagann for the menus' energy, fan art of a racing game's interface for the HUD, and a sheet of creature references for the beasts.</li>
+<li><b>Get something playable with placeholders.</b> Stampede GP ran on cube beasts first. Models can wait; the controls, the camera and the interface can't.</li>
+<li><b>Open it and look.</b> Work gets judged on screen, not from a description: menus opened as they change, Blender open while a dragon is rigged.</li>
+<li><b>React bluntly, in one big list.</b> The useful notes hold three things: what is wrong, what it should be, and how it should feel.</li>
+<li><b>If it takes more than two rounds, build a lab.</b> "make a test scene wehre I can keep on tweeaking parameters for it , a ot of parameters". Stampede GP has a monster lab, a fling lab, an intro lab and a rider lab.</li>
+<li><b>Turn repeated corrections into rules.</b> The rider never grows with the monster. No sprint button. UI is never plain. Try a few samples before making the whole batch.</li>
+<li><b>Push it further, then cut.</b> On tracks: "Creatvie stuff that pushes the extremes". And cuts without regret: the sprint meter, the respawn key, the wind lines and the whole announcer.</li>
+<li><b>Ship with a launch kit.</b> 16:9 covers in several styles, gameplay clips, a trailer and page text.</li>
+</ol>
+<div class="insight" id="ins-12"><div class="ih"><img src="img/d/icons__lightbulb__gold.png" alt=""><span class="il">Designer's insight · Gunroar</span><span class="it">If it takes more than two rounds, build a lab</span></div><div class="ib">"make a test scene wehre I can keep on tweeaking parameters for it , a ot of parameters". When describing a feel in words stops working, a scene with sliders turns a vague complaint into a number.</div><span class="isrc">Gunroar's messages</span></div>
+</section>
+
+<section class="lesson" id="l-g-design"><div class="lh"><h2>Design rules, in the designer's words</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<ul>
+<li><b>Few buttons, deep play.</b> "Combat should be deep and fun but very easy and not too many buttons". The perks are passive and the sprint is earned by running clean.</li>
+<li><b>Synergies should feel a bit broken.</b> Too few pairs led to twelve more perks sharing verbs (<a href="sgp-sgp_run.html#l-sgp-offers">chapter 6</a>), and the card screens never give the pairings away.</li>
+<li><b>Every place needs its own gimmick, not a new colour.</b> The ice track had to be slippery with sudden cliffs; later tracks got caves, breaking bridges, spirals, tar, mushrooms and tornadoes.</li>
+<li><b>Say it inside the world.</b> A "knocked over" banner was called awkward, so the rider now gets thrown and the camera tips. Being stuck means a giant mantis or drake picks you up (<a href="sgp-sgp_rivals.html#l-sgp-rescue">chapter 5</a>).</li>
+<li><b>Let rivals play by your rules.</b> The rivals get perks and must actually use them.</li>
+<li><b>Looks only.</b> Every beast rides the same, and the series sets the handling, so picking a beast is about character, never about stats.</li>
+</ul>
+<div class="say key game"><div class="who"><img src="img/peeps/game/sgpc_kirin.png" alt=""><span>The Kirin</span></div><div class="bubble"><div class="bl"><span class="bk">Key point</span></div>Every rule here is short enough to check a feature against. "Does it need a new button? Is it said inside the world?" takes a minute and saves a week.</div></div>
+</section>
+
+<section class="lesson" id="l-g-taste"><div class="lh"><h2>Taste rules: motion, look, interface, sound</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#cbc4d2" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<div class="row">
+<div style="flex:1">
+<p><b>Motion</b></p>
+<ul>
+<li>"aslo rememmber animations should be exaggerated and have character"</li>
+<li>Weight comes from body mechanics: heavy beasts take long, slow strides.</li>
+<li>Small, safe limb movement reads as lazy.</li>
+<li>Nothing pops in or out. It fades, shrinks or slides. No linear movement.</li>
+</ul>
+<p><b>Look</b></p>
+<ul>
+<li>Big, readable silhouettes. Chunky and slightly wrong beats neat.</li>
+<li>Limit the palette: the monsters share 12 colours, three zones each.</li>
+<li>Scale is a feature. Backgrounds should hold something enormous.</li>
+</ul>
+</div>
+<div style="flex:1">
+<p><b>Interface</b></p>
+<ul>
+<li>"UI should not be borign or plain ever"</li>
+<li>No level, evenly spaced, uniform layouts. Tilt it, vary sizes, let it burst from somewhere.</li>
+<li>No soft gradients, gold borders, rounded cards or default fonts.</li>
+<li>Selected must be obvious at a glance.</li>
+<li>Never show a grey or half-built frame; cover it with a loading card.</li>
+</ul>
+<p><b>Sound and covers</b></p>
+<ul>
+<li>Music builds with the action; every action needs a sound.</li>
+<li>Covers: clumped characters, low extreme angles, mid-action, never idle in a line. A redo means a new idea, not a camera nudge.</li>
+</ul>
+</div>
+</div>
+<div class="say tip game"><div class="who"><img src="img/peeps/game/sgpc_beakrunner.png" alt=""><span>A Beakrunner</span></div><div class="bubble"><div class="bl"><span class="bk">Tip</span></div>Write your own "not this" list before any UI exists. A first interface is often thrown away because the dislikes were only known after seeing it.</div></div>
+</section>
+
+<section class="lesson" id="l-g-features"><div class="lh"><h2>Two features, from idea to final</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#cbc4d2" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span><span class="tag sgp">STAMPEDE GP</span></span></span></div></div>
+<ul>
+<li><b>The opening star (26 to 27 November).</b> Pictures sent, then "spins too little", then "should start centred and bigger", then a screen recording, then "too slow", then a tuning scene. The video and the tuning scene did more than all the descriptions. Send both first.</li>
+<li><b>The sprint (28 November).</b> A Shift key and a meter, then beasts that seemed to slide, then the button and meter removed: speed now builds by running without interruption and hard turns drain it (<a href="sgp-sgp_race.html#l-sgp-sprint">chapter 2</a>). A bug report became a better mechanic by asking what sprinting should mean.</li>
+</ul>
+</section>
+
+<section class="lesson" id="l-g-cost"><div class="lh"><h2>What cost the most time</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<ol>
+<li><b>Web loading came late.</b> By 5 December the web package was 256 MB; on a 10 Mbit/s line the wait went from 309 seconds to about 86. A big gain that still missed the 30-second target (<a href="sgp-sgp_web.html#ch-sgp-web">chapter 7</a>).</li>
+<li><b>Building the full batch before a sample.</b> The announcer was 18 lines, two voices and two takes, and all of it was removed. Since then: two or three samples, a verdict, then the rest.</li>
+<li><b>Feedback without a target.</b> "lame", "whack" and "sucks" are honest, but notes that named a reference or a feeling seem to have landed in fewer rounds.</li>
+<li><b>UI redone several times</b> before the "not this" rules were written down.</li>
+</ol>
+</section>
+
+<section class="lesson" id="l-g-playbook"><div class="lh"><h2>A playbook for the next game</h2><div class="meters"><span class="m">hard: <img src="img/d/doodles__skull1__red.png" class=""><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"><img src="img/d/doodles__skull1__red.png" class="off"></span><span class="m">payoff: <svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg><svg class="st" width="4.4mm" height="4.4mm" viewBox="0 0 24 24"><polygon points="12.00,2.40 14.59,8.84 21.51,9.31 16.18,13.76 17.88,20.49 12.00,16.80 6.12,20.49 7.82,13.76 2.49,9.31 9.41,8.84" fill="none" stroke="#2b2634" stroke-width="1.75" stroke-linejoin="round"/></svg></span><span class="m"><span class="tagline"><span class="slash">// </span><span class="tag general">GENERAL</span></span></span></div></div>
+<div class="checklist"><span class="lt">Before any code (half a day)</span><ul>
+<li>One-sentence fantasy: <i>You are a ___ who ___.</i></li>
+<li>Mix line: known game + known game + something only you would add.</li>
+<li>5 to 8 references, each with a note on what to take from it.</li>
+<li>Three or four pillars. If a feature serves none, it waits.</li>
+<li>A "not this" list, and limits: download size, seconds to play, frame rate on your own laptop.</li>
+</ul></div>
+<div class="checklist"><span class="lt">First playable, then one of each</span><ul>
+<li>Placeholder art, real controls, real camera, one full loop. Test on the web at once if it ships there.</li>
+<li>Play ten minutes: did I want to go again? If not, fix that before adding anything.</li>
+<li>One beast, one track and one screen at final quality. Approve those, then make the rest to match.</li>
+</ul></div>
+<div class="checklist"><span class="lt">Grow it, then finish</span><ul>
+<li>New content as data or recipes, each with a link to an existing system.</li>
+<li>A lab when a feature reaches its third round. Play after each chunk; sort feedback into Broken, Feels wrong and New idea.</li>
+<li>Last quarter: freeze the beasts, tracks and modes; loading, sounds, first two minutes, win and lose screens; a stranger plays while you keep quiet; covers and page text two days early.</li>
+</ul></div>
+<p><b>Messages that worked</b>, as templates (written up from the ones that landed in the fewest rounds):</p>
+<ul>
+<li><b>Fixing feel:</b> "___ looks wrong. Right now it ___. It should ___, like ___. Not ___."</li>
+<li><b>Movement:</b> "The body should move like ___. The movement starts at ___ and travels to ___, each part slightly later than the last. Exaggerate it."</li>
+<li><b>Taste:</b> "Make three quick versions and open them. Don't make the rest until I pick."</li>
+<li><b>Third round:</b> "Stop guessing. Make a test scene that loops it, with a slider for everything, and save my values."</li>
+</ul>
+<div class="say key game"><div class="who"><img src="img/peeps/game/sgpc_kirin.png" alt=""><span>The Kirin</span></div><div class="bubble"><div class="bl"><span class="bk">Key point</span></div>Fantasy first, references with a job, playable fast, look at it, say what's wrong and what it should feel like, and build a lab the third time.</div></div>
+</section>
+</section>
+<nav class="prevnext"><a class="prev" href="sgp-ai.html">← When the AI writes the code, you still have to know</a><a class="next" href="sgp-fun.html">Tier lists, by the numbers →</a></nav></main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>
