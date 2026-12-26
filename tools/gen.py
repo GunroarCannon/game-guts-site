@@ -24,6 +24,9 @@ VOLUMES = [
     {'key': 'sgp', 'dir': 'ch_sgp', 'title': 'Volume Stampede GP', 'full': 'Game Guts, Volume Stampede GP', 'cast': CAST_SGP,
      'cover': 'img/cover/game_guts_sgp_cover.jpg',
      'blurb': 'How a monster racer was built: the race, generated tracks, beasts that look heavy, rivals, perks and a browser build that stays smooth.'},
+    {'key': 'dc', 'dir': 'ch_designers', 'title': 'Designer\u2019s Cut', 'full': 'Game Guts, Volume One: Designer\u2019s Cut', 'cast': CAST_ONE,
+     'cover': 'img/cover/game_guts_designers_cover.jpg',
+     'blurb': 'Volume One without the code: the same four games in the same order, and why they feel the way they do to play.'},
 ]
 
 # Pictures that are not Gunroar's own work stay out of the public site.
@@ -220,7 +223,7 @@ def main():
     # landing, playground and credits pages
     cards = ''.join(f'''<a class="volcard" href="{v['key']}-index.html"><img src="{v['cover']}" alt=""><span class="vt">{v['title']}</span><span class="vb">{v['blurb']}</span></a>''' for v in VOLUMES)
     landing = f'''<section class="hero"><div class="kicker">a game design field guide, with doodles</div><h1 class="title">GAME GUTS</h1>
-<p class="lead">Game design taken apart from real, shipped code: how loops, feel, AI, generated levels, looks and speed were actually built in Gunroar's games. Written for people who can program and know roughly what a game loop is.</p></section>
+<p class="lead">Game design taken apart from real, shipped code: how loops, feel, AI, generated levels, looks and speed were actually built in Gunroar's games. Volume One and Volume Stampede GP are written for people who can program and know roughly what a game loop is. Designer\u2019s Cut tells the same story with no code, for anyone who makes or thinks about games.</p></section>
 <section class="volcards">{cards}</section>
 <section class="playcta"><h2>Try things out</h2><p>The <a href="playground.html">playground</a> has a dungeon generator you can roll yourself, and every lesson finder lets you sort lessons by how hard they are and how much they pay off. Tier lists in the fun pages can be dragged around and rearranged.</p></section>'''
     allpages.append(('index.html', shell('Game Guts', landing)))

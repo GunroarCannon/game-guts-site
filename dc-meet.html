@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the games · Game Guts, Volume One: Designer’s Cut</title>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="site.css">
+</head><body class="withside">
+<header class="top"><button class="menu" type="button" aria-label="Chapters">☰</button><a class="brand" href="index.html">GAME GUTS</a><nav class="vols"><a class="vol" href="one-index.html">Volume One</a><a class="vol" href="sgp-index.html">Volume Stampede GP</a><a class="vol on" href="dc-index.html">Designer’s Cut</a><a class="vol" href="playground.html">Playground</a></nav></header>
+<div class="wrap"><aside class="side"><div class="sidehead">Game Guts, Volume One: Designer’s Cut</div><ul class="nav"><li><a href="dc-front.html">How to read this book</a></li><li><a href="dc-basics.html"><span class="n">0</span>How a game works, in one sitting</a></li><li class="on"><a href="dc-meet.html"><span class="n">1</span>Meet the games</a></li><li class="part">Stampede GP</li><li><a href="dc-sgp_race.html"><span class="n">2</span>A race that stays close</a></li><li><a href="dc-sgp_tracks.html"><span class="n">3</span>Tracks with a personality</a></li><li><a href="dc-sgp_beasts.html"><span class="n">4</span>Beasts that run, riders that hold on</a></li><li><a href="dc-sgp_rivals.html"><span class="n">5</span>Rivals, rescues and a camera with a spine</a></li><li><a href="dc-sgp_run.html"><span class="n">6</span>The Gauntlet: a roguelike made of races</a></li><li class="part">Feel</li><li><a href="dc-juice.html"><span class="n">7</span>Juice: making a hit feel like a hit</a></li><li><a href="dc-control.html"><span class="n">8</span>Controls that read your mind</a></li><li><a href="dc-combat.html"><span class="n">9</span>Combat you can read</a></li><li class="part">Systems that surprise you</li><li><a href="dc-rules.html"><span class="n">10</span>Chaos with rules</a></li><li><a href="dc-cells.html"><span class="n">11</span>Fire, gas, rats and puddles</a></li><li class="part">Brains</li><li><a href="dc-stealth.html"><span class="n">12</span>Stealth: the cook who wants you in the soup</a></li><li><a href="dc-brains.html"><span class="n">13</span>Flocks, packs, rivals and grudges</a></li><li class="part">Procgen</li><li><a href="dc-levels.html"><span class="n">14</span>Levels with a way through</a></li><li><a href="dc-procart.html"><span class="n">15</span>Art that feels hand-made</a></li><li class="part">The Look</li><li><a href="dc-look.html"><span class="n">16</span>Ink, toon, mood and a world that curves</a></li><li class="part">Craft</li><li><a href="dc-craft.html"><span class="n">17</span>Checking the feel</a></li><li><a href="dc-ai.html"><span class="n">19</span>When the AI writes the code, you still have to know</a></li><li><a href="dc-method.html"><span class="n">20</span>How Gunroar shapes a game</a></li><li class="part">The fun pages</li><li><a href="dc-fun.html"><span class="n">★</span>Tier lists, by the numbers</a></li><li><a href="dc-back.html"><span class="n">★</span>The worth-it map</a></li></ul><div class="tools"><a href="dc-lessons.html">Lesson finder</a><a href="playground.html">Playground</a></div></aside><main class="main"><section class="chapter">
+<div class="chap-head top" id="ch-meet"><span class="num">1</span><h1>Meet the games</h1>
+<div class="quip">This chapter introduces the four games this book is built from, and what each one is like to play.</div>
+<img class="doodle" src="img/d/doodles__monster_horde1__ink.png"></div>
+
+<p>Every lesson in this book points back at one of these four games. Stampede GP is the main one and gets the first six chapters to itself. Here they are once, properly, so the rest of the book can say "the cook" or "the jolt spring" without stopping to explain.</p>
+
+<div class="gamecard">
+<h3>Stampede GP</h3>
+<div class="stack">Godot 4.7 · GDScript · GL Compatibility · Jolt physics · Terrain3D · WebRTC · web and Android</div>
+<img class="hero" src="img/shots/sgp_menu_reveal.jpg">
+<p>Monster racing: you ride feral beasts across wild, generated terrain. Six riders race on frillbacks, triceratops and stranger things, in four weight classes from KILO to TERA (where the beasts are the size of hills and trample the trees). The main mode, the Gauntlet, is a roguelike: five elimination rounds with a perk pick after each, then a duel with a Kirin. Nothing has a respawn button: if you fall off the course, a turkey drake or a 73-metre mantis carries you back.</p>
+<p>What to steal from it: <b>tracks from a recipe</b>, generated, checked and carved into Terrain3D; beasts brought to life by <b>skeleton modifiers on top of clips</b>; racing AI on one spline; passive perks with hidden synergies; and a browser build that bakes, batches and resizes itself to stay smooth.</p>
+</div>
+
+<div class="genre racing"><div class="gh"><small>Genre 101</small>Arcade racing (and kart racing)</div>
+<div class="gd"><p>A race is a loop of track, a few rivals and a clock. <i>Sim</i> racers copy real cars; <i>arcade</i> racers bend physics so that drifting, boosting and jumping feel great; <i>kart</i> racers add items and rough play so a race is never decided until the line. Stampede GP is an arcade racer with kart-racer manners, ridden on animals instead of cars.</p></div>
+<div class="gf"><div><b>The loop</b>Start, hold a good line, take risks for speed (boosts, shortcuts, slipstream), recover from mistakes, finish. Then pick the next track.</div><div><b>What players expect</b>Controls that answer at once, a strong sense of speed, rivals who feel like people, and a race that stays close. Falling behind must never feel hopeless.</div><div><b>What's hard to build</b>The racing line, AI that follows it without looking like a train, catch-up rules that feel fair ("rubber-banding"), a camera that shows speed without making you sick, and keeping it smooth at high speed.</div><div><b>Famous ones</b>Mario Kart, Burnout, Crash Team Racing, Diddy Kong Racing, Trackmania.</div></div>
+<div class="gin"><b>In this book:</b> <a href="dc-sgp_race.html#ch-sgp-race">chapter 2</a> (race states and catch-up), <a href="dc-sgp_tracks.html#ch-sgp-tracks">3</a> (tracks), <a href="dc-sgp_rivals.html#ch-sgp-rivals">5</a> (AI, rescues, camera).</div></div>
+<div class="genre rogue"><div class="gh"><small>Genre 101</small>Roguelikes and roguelites</div>
+<div class="gd"><p>Named after <i>Rogue</i> (1980): every run is new, death is permanent, and you start again. A strict <i>roguelike</i> keeps nothing between runs. A <i>roguelite</i> lets you keep a little (unlocks, a stronger start). The fun comes from making the best of whatever the dice give you.</p></div>
+<div class="gf"><div><b>The loop</b>Start weak, take a run of challenges, pick one upgrade from a few after each, combine upgrades into a build, die or win, start again a little wiser.</div><div><b>What players expect</b>Runs that feel different, upgrades that combine in surprising ways ("synergies"), choices that matter, and a death that feels like their own fault.</div><div><b>What's hard to build</b>Generating content that is always fair and finishable, balancing dozens of upgrades against each other, and offering choices that are interesting instead of obvious.</div><div><b>Famous ones</b>Rogue, Spelunky, The Binding of Isaac, Hades, Slay the Spire, Brogue.</div></div>
+<div class="gin"><b>In this book:</b> <a href="dc-sgp_run.html#ch-sgp-run">chapter 6</a> (the Gauntlet and perks) and, for the classic dungeon kind, <a href="dc-levels.html#ch-levels">chapter 14</a>.</div></div>
+
+<div class="gamecard">
+<h3>Fowl Play</h3>
+<div class="stack">Godot 4.7 · GDScript · GL Compatibility renderer · Jolt physics · runs on phones</div>
+<img class="hero" src="img/shots/fp_homestead_hud.jpg">
+<p>You are a chicken in a West African village where the people would like you in the soup. You peck, kick, squawk, grab, throw, flap-hop, glide and occasionally play dead. Each level is a small sandbox with a list of objectives, some of them secret: <i>The Cook's Bad Day</i>, <i>Derby Day</i> (a chicken race), <i>Market Day</i>, <i>Night Watch</i> and <i>Break Time</i>. Every world is built in code at load time. The level <code>.tscn</code> files are nearly empty shells.</p>
+<p>What to steal from it: <b>emergence you can measure</b>, stealth AI driven by one number, physics comedy that stays stable, and a curved "toy world" shader.</p>
+</div>
+
+<div class="genre stealth"><div class="gh"><small>Genre 101</small>Stealth and sandbox comedy</div>
+<div class="gd"><p>In a stealth game you win by not being caught. Guards see and hear; you hide, distract and slip past. A <i>sandbox</i> gives you a small place full of things that react, plus goals, and lets you work out how. Fowl Play is both: a goose-style village prank game where the guards want to cook you.</p></div>
+<div class="gf"><div><b>The loop</b>Watch, plan, act, get spotted, run, hide, try again. Goals are often a checklist, some of them secret.</div><div><b>What players expect</b>Guards that act readable: you should always know why you were seen. Many ways to solve a goal, and objects that react in funny ways when poked.</div><div><b>What's hard to build</b>Vision and hearing that are fair, a guard "brain" that moves smoothly from calm to alarmed and back, and physics that stays stable when the player throws everything.</div><div><b>Famous ones</b>Untitled Goose Game, Hitman, Metal Gear Solid, Thief, Mark of the Ninja.</div></div>
+<div class="gin"><b>In this book:</b> <a href="dc-stealth.html#ch-stealth">chapter 12</a> (stealth AI), <a href="dc-control.html#ch-control">8</a> (the chicken) and <a href="dc-rules.html#ch-rules">10</a> (rules that combine).</div></div>
+
+<div class="gamecard">
+<h3>Once Upon a Brawl</h3>
+<div class="stack">TypeScript 7 · three.js 0.187 · Vite · Vitest · Blender and Mixamo pipeline</div>
+<img class="hero" src="img/ref/oub_ours_heavy_hit.jpg" style="height:58mm;object-position:50% 62%">
+<div class="row" style="margin-bottom:2mm">
+<img src="img/oub/vs_goldilocks.jpg" style="width:24%;height:22mm;object-fit:cover;border-radius:1.5mm">
+<img src="img/oub/vs_wolf.jpg" style="width:24%;height:22mm;object-fit:cover;border-radius:1.5mm">
+<img src="img/oub/vs_pinocchio.jpg" style="width:24%;height:22mm;object-fit:cover;border-radius:1.5mm">
+<img src="img/oub/vs_duckling.jpg" style="width:24%;height:22mm;object-fit:cover;border-radius:1.5mm">
+</div>
+<p class="small">Goldilocks lands a heavy spoon swing on Snow White in the training stage of an early build, with the frame data read-out on screen. Below, four of the ten fighters.</p>
+<p>A fighting game where fairy tales settle old scores. Ten fighters (Goldilocks fights with a spoon, Snow White has a mirror counter and a poisoned-apple trap, the Ugly Duckling speaks only in quacks), five stages, story cutscenes, supers that play as directed mini-films, and assists such as all three bears. The opening page of the story mode reads: <i>"Once upon a time, every story ended the same way. Someone was rescued, someone was punished, and nobody was ever asked."</i></p>
+<p>What to steal from it: <b>a deterministic, integer-only simulation</b> kept strictly apart from the rendering, frame data as plain records, a fair CPU opponent, and a huge amount of game juice.</p>
+</div>
+
+<div class="genre fight"><div class="gh"><small>Genre 101</small>Fighting games</div>
+<div class="gd"><p>Two (sometimes more) characters hit each other until someone's health is gone. <i>Traditional</i> fighters (Street Fighter) are one on one on a flat stage. <i>Platform fighters</i> (Smash Bros.) knock people off ledges. Everything is measured in frames: at 60 frames a second, a fast punch might hit in 3 to 5 frames.</p></div>
+<div class="gf"><div><b>The loop</b>Read your opponent, attack or defend, punish their mistake, win the round. Learn a character's moves and combos between matches.</div><div><b>What players expect</b>Instant, exact controls; hits that feel heavy; every move fair and readable; the same input always doing the same thing; and characters that each play differently.</div><div><b>What's hard to build</b>Exact timing (frame data), hitboxes that match what players see, input buffering, a CPU opponent that is beatable but not stupid, and (for online play) a game that runs the same on two machines.</div><div><b>Famous ones</b>Street Fighter, Tekken, Super Smash Bros., Guilty Gear, Mortal Kombat.</div></div>
+<div class="gin"><b>In this book:</b> <a href="dc-combat.html#ch-combat">chapter 9</a> (frame data, hitboxes) (a simulation that never drifts), <a href="dc-juice.html#ch-juice">7</a> (hit feel).</div></div>
+
+<div class="gamecard">
+<h3>Madcrawl</h3>
+<div class="stack">Godot 4.7 · GDScript only · GL Compatibility · web export · budget: 45 fps at 1080p on integrated graphics, under 50 MB</div>
+<img class="hero" src="img/shots/mc_05_larder.jpg">
+<p>A real-time roguelike: Brogue's rules seen through a 3D camera. You are a vat-grown clone sent down 8 generated floors to kill the Lich. Fire, gas, water, ice and electricity follow simple cell rules that combine into set pieces nobody scripted. Goblins that kill you get a name, a trait chosen to counter your habits, and a promotion.</p>
+<p>What to steal from it: <b>procedural caves from signed distance fields</b>, one rules table for every interaction, generate-and-validate floors, and a serious performance toolkit for weak hardware.</p>
+</div>
+
+<div class="genre crawl"><div class="gh"><small>Genre 101</small>Dungeon crawlers</div>
+<div class="gd"><p>A dungeon crawler sends you down through levels of rooms and corridors, fighting monsters and finding loot. Many are roguelikes too. Classic ones are turn-based: nothing moves until you do. Madcrawl takes Brogue's turn-based rules and runs them in real time with a 3D camera.</p></div>
+<div class="gf"><div><b>The loop</b>Explore a floor, fight, pick up items, find the stairs, go deeper. The floors get harder and the items get better.</div><div><b>What players expect</b>Floors worth exploring, monsters with clear habits, items that change how you play, and a world whose rules (fire burns, water spreads) can be used against enemies.</div><div><b>What's hard to build</b>Level generation that is always connected and fair, monster AI, an item system that stays balanced, and simple world rules that combine without breaking.</div><div><b>Famous ones</b>Brogue, NetHack, Diablo, Dungeon Crawl Stone Soup, Darkest Dungeon.</div></div>
+<div class="gin"><b>In this book:</b> <a href="dc-cells.html#ch-cells">chapter 11</a> (fire and gas), <a href="dc-levels.html#ch-levels">14</a> (caves and rooms), <a href="dc-brains.html#ch-brains">13</a> (grudges).</div></div>
+
+<figure class=""><img class="main" src="img/basics/genre_map.png" style="width:88%"><figcaption>The four games on a rough map of genres. Left means skill with your hands matters most; right means understanding the rules matters most.</figcaption></figure>
+<div class="say key game"><div class="who"><img src="img/peeps/game/oub_snowwhite_key.png" alt=""><span>Snow White</span></div><div class="bubble"><div class="bl"><span class="bk">Key point</span></div>Each lesson has a hard meter and a payoff meter. Start where the payoff is high and the skulls are few, whichever game it comes from. The worth-it map at the back sorts all of them.</div></div>
+</section>
+<nav class="prevnext"><a class="prev" href="dc-basics.html">← How a game works, in one sitting</a><a class="next" href="dc-sgp_race.html">A race that stays close →</a></nav></main></div>
+<footer class="foot">Game Guts is Gunroar's game design field guide. The games and their design are Gunroar's. <a href="credits.html">Credits</a></footer>
+<script src="site.js"></script>
+</body></html>

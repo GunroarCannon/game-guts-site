@@ -371,3 +371,14 @@ ol.notebook .nsrc { font-family: Hand; color: #8a8095; font-size: 10pt; }
 .say.story .bl, .say.joke .bl { color: #7a4fb3; } .say.numbers .bl { color: #2e965a; } .say.truth .bl { color: #2b2634; }
 .tagline .tag + .tag::before { content: "\00a0·\00a0"; }
 .insight .il { font-family: Hand; font-weight: normal; font-size: 14pt; letter-spacing: 0; text-transform: none; color: #b07c00; background: none; padding: 0; border-radius: 0; }
+
+.titlepage .edition { font-family: Caveat; font-size: 30pt; color: var(--gold); margin: -3mm 0 3mm 0; }
+.feel { background: #f4ecdc; border-radius: 3mm; padding: 2.2mm 4mm 2.4mm 4mm; margin: 0 0 3mm 0; font-family: Fredoka; font-size: 11.5pt; font-weight: 500; line-height: 1.4; }
+.feel .fl { display: block; font-family: Caveat; font-size: 17pt; color: #b05a2a; line-height: 1; margin-bottom: 0.6mm; }
+.spread { break-before: page; break-inside: avoid; }
+.spread h3 { font-family: Lilita; font-size: 22pt; margin: 0 0 1mm 0; }
+.spread .spsub { font-family: Caveat; font-size: 17pt; color: #b05a2a; margin: 0 0 3mm 0; }
+.sgrid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.sgrid figure { width: calc(50% - 1.6mm); margin: 0; break-inside: avoid; }
+.sgrid img { width: 100%; height: 62mm; object-fit: cover; border-radius: 1.5mm; display: block; box-shadow: 0.6mm 0.8mm 0 #ddd3c2; }
+.sgrid figcaption { font-size: 8.8pt; margin-top: 1mm; }
